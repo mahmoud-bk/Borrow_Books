@@ -60,13 +60,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('تم إنشاء الحساب بنجاح'),
+          content: Text('Account created successfully'),
           backgroundColor: AppColors.primary,
         ),
       );
     } on DioException catch (e) {
       final data = e.response?.data;
-      String message = 'فشل إنشاء الحساب';
+      String message = 'Could not create the account';
 
       if (data is Map) {
         if (data['errors'] is Map && (data['errors'] as Map).isNotEmpty) {
@@ -105,7 +105,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       backgroundColor: AppColors.background,
 
       appBar: AppBar(
-        title: const Text('إنشاء حساب'),
+        title: const Text('Create account'),
         backgroundColor: AppColors.text,
         foregroundColor: AppColors.card,
         elevation: 0,
@@ -131,7 +131,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               const Center(
                 child: Text(
-                  'أنشئ حسابك الجديد',
+                  'Create your new account',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -161,7 +161,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: Column(
                   children: [
                     const Text(
-                      'معلومات الحساب',
+                      'Account details',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -175,7 +175,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       controller: _nameController,
 
                       decoration: InputDecoration(
-                        labelText: 'الاسم',
+                        labelText: 'Name',
                         labelStyle: const TextStyle(
                           color: AppColors.secondaryText,
                         ),
@@ -196,7 +196,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
 
                       validator: (v) =>
-                          (v == null || v.trim().isEmpty) ? 'أدخل الاسم' : null,
+                          (v == null || v.trim().isEmpty) ? 'Enter your name' : null,
                     ),
 
                     const SizedBox(height: 15),
@@ -206,7 +206,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       keyboardType: TextInputType.phone,
 
                       decoration: InputDecoration(
-                        labelText: 'رقم الموبايل',
+                        labelText: 'Mobile number',
                         labelStyle: const TextStyle(
                           color: AppColors.secondaryText,
                         ),
@@ -227,7 +227,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
 
                       validator: (v) => (v == null || v.trim().isEmpty)
-                          ? 'أدخل رقم الموبايل'
+                          ? 'Enter your mobile number'
                           : null,
                     ),
 
@@ -238,7 +238,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       obscureText: true,
 
                       decoration: InputDecoration(
-                        labelText: 'كلمة المرور',
+                        labelText: 'Password',
                         labelStyle: const TextStyle(
                           color: AppColors.secondaryText,
                         ),
@@ -259,7 +259,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
 
                       validator: (v) => (v == null || v.length < 6)
-                          ? 'كلمة المرور قصيرة'
+                          ? 'Password is too short'
                           : null,
                     ),
 
@@ -270,7 +270,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       obscureText: true,
 
                       decoration: InputDecoration(
-                        labelText: 'تأكيد كلمة المرور',
+                        labelText: 'Confirm password',
                         labelStyle: const TextStyle(
                           color: AppColors.secondaryText,
                         ),
@@ -291,7 +291,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
 
                       validator: (v) => v != _passwordController.text
-                          ? 'كلمتا المرور غير متطابقتين'
+                          ? 'Passwords do not match'
                           : null,
                     ),
 
@@ -317,7 +317,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 color: AppColors.card,
                               )
                             : const Text(
-                                'تسجيل',
+                                'Sign up',
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,

@@ -18,22 +18,22 @@ class BookService {
     return [
       {
         'id': 1,
-        'name': 'برمجة',
+        'name': 'Programming',
         'available_books_count': 12,
       },
       {
         'id': 2,
-        'name': 'هندسة',
+        'name': 'Engineering',
         'available_books_count': 8,
       },
       {
         'id': 3,
-        'name': 'تاريخ',
+        'name': 'History',
         'available_books_count': 5,
       },
       {
         'id': 4,
-        'name': 'أدب وروايات',
+        'name': 'Literature',
         'available_books_count': 10,
       },
     ];
@@ -57,7 +57,7 @@ class BookService {
         'description': description,
       },
     );
-    print('تمت إضافة الكتاب بنجاح');
+    print('Book added successfully');
     print(response.data);
   }
   //بيانات تجريبية

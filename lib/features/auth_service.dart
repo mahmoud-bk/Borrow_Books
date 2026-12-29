@@ -99,7 +99,7 @@ class AuthService {
     );
 
     if (user.isEmpty) {
-      throw Exception('رقم الهاتف أو كلمة المرور غير صحيحة');
+      throw Exception('Incorrect phone number or password');
     }
 
     return user;

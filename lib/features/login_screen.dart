@@ -60,7 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() => _isLoggedIn = true);
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('تم تسجيل الدخول بنجاح')));
+          .showSnackBar(const SnackBar(content: Text('Logged in successfully')));
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -70,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
     }
     on DioException catch (e) {
       final data = e.response?.data;
-      String message = 'فشل تسجيل الدخول';
+      String message = 'Login failed';
 
       if (data is Map) {
         if (data['errors'] is Map && (data['errors'] as Map).isNotEmpty) {
@@ -98,7 +98,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() => _isLoggedIn = false);
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('تم تسجيل الخروج')));
+          .showSnackBar(const SnackBar(content: Text('Logged out')));
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -115,7 +115,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: const Text('تسجيل الدخول'),
+      appBar: AppBar(title: const Text('Log in'),
       backgroundColor: AppColors.text,
         foregroundColor: AppColors.card,
       ),
@@ -143,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    "كل كتاب يحمل حكاية, ابدأ حكايتك",
+                    "Every book holds a story, start yours",
                     style: TextStyle(fontSize: 20, color: AppColors.secondaryText),
                   ),
                 ],
@@ -169,7 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     TextFormField(
                       controller: _loginController,
                       decoration: InputDecoration(
-                        labelText: 'رقم الموبايل أو البريد الإلكتروني',
+                        labelText: 'Mobile number or email',
                         prefixIcon: const Icon(
                           Icons.person_outline,
                           color: AppColors.primary,
@@ -179,7 +179,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       validator: (v) => (v == null || v.trim().isEmpty)
-                          ? 'أدخل بيانات الدخول'
+                          ? 'Enter your login details'
                           : null,
                     ),
                   ],
@@ -221,7 +221,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 : Icons.visibility,
                           ),
                         ),
-                        labelText: 'كلمة المرور',
+                        labelText: 'Password',
                         prefixIcon: const Icon(
                           Icons.lock_outline,
                           color: AppColors.primary,
@@ -231,7 +231,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       validator: (v) =>
-                          (v == null || v.isEmpty) ? 'أدخل كلمة المرور' : null,
+                          (v == null || v.isEmpty) ? 'Enter your password' : null,
                     ),
                   ],
                 ),
@@ -250,13 +250,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 child: _isLoading
                     ? const CircularProgressIndicator()
-                    : const Text('دخول'),
+                    : const Text('Log in'),
               ),
               const SizedBox(height: 12),
 
               OutlinedButton(
                 onPressed: _isLoading || !_isLoggedIn ? null : _submitLogout,
-                child: const Text('تسجيل الخروج'),
+                child: const Text('Log out'),
               ),
               const SizedBox(height: 12),
               TextButton(
@@ -266,7 +266,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     MaterialPageRoute(builder: (_) => RegisterScreen()),
                   );
                 },
-                child: const Text('ليس لديك حساب؟ أنشئ حساباً'),
+                child: const Text('Don’t have an account? Create one'),
               ),
             ],
           ),

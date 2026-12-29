@@ -5,10 +5,20 @@ import 'books/add_books_screen.dart';
 import 'auth_service.dart';
 import '../../core/api_client.dart';
 import 'login_screen.dart';
+import 'books/books_service.dart';
+import 'books/mock_books.dart';
+import 'books/search_screen.dart';
+import 'widgets/book_grid.dart';
+import 'widgets/category_chips.dart';
 
-class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
   final AuthService _authService = AuthService(ApiClient());
 
   Future<void> _logout(BuildContext context) async {
@@ -28,138 +38,91 @@ class HomeScreen extends StatelessWidget {
 
   }
 
+  List<dynamic> _categories = [];
+  int? _categoryId;
+
+  @override
+  void initState() {
+    super.initState();
+    BookService(ApiClient()).getMockCategories().then((value) {
+      if (mounted) setState(() => _categories = value);
+    });
+  }
+
+  Future<void> _open(Widget screen) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
+    final library = MockBooks.books
+        .where((b) => _categoryId == null || b['category_id'] == _categoryId)
+        .toList();
+    final borrowed = MockBooks.books
+        .where((b) => MockBooks.borrowedIds.contains(b['id']))
+        .toList();
 
-      // الشريط العلوي
-      appBar: AppBar(
-        title: const Text(
-          'BookNest',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        backgroundColor: AppColors.text,
-        foregroundColor: AppColors.card,
-        elevation: 0,
-        actions: [
-          IconButton(
-            onPressed: () => _logout(context),
-            icon: const Icon(Icons.logout),
-            tooltip: 'تسجيل الخروج',
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          title: const Text('BookNest', style: TextStyle(fontWeight: FontWeight.bold)),
+          backgroundColor: AppColors.text,
+          foregroundColor: AppColors.card,
+          actions: [
+            IconButton(
+              onPressed: () => _open(SearchScreen(categories: _categories)),
+              icon: const Icon(Icons.search),
+              tooltip: 'Search',
+            ),
+            IconButton(
+              onPressed: () => _logout(context),
+              icon: const Icon(Icons.logout),
+              tooltip: 'Log out',
+            ),
+          ],
+          bottom: const TabBar(
+            labelColor: AppColors.card,
+            unselectedLabelColor: AppColors.primary,
+            indicatorColor: AppColors.card,
+            tabs: [Tab(text: 'Library'), Tab(text: 'Borrowed')],
           ),
-        ],
-      ),
-
-      // محتوى الصفحة الرئيسية
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        ),
+        body: TabBarView(
           children: [
-            const SizedBox(height: 20),
-
-            const Text(
-              'مرحباً بك في BookNest',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: AppColors.text,
-              ),
+            Column(
+              children: [
+                CategoryChips(
+                  categories: _categories,
+                  selected: _categoryId,
+                  onSelected: (id) => setState(() => _categoryId = id),
+                ),
+                Expanded(
+                  child: BookGrid(
+                    books: library,
+                    categories: _categories,
+                    onReturn: () => setState(() {}),
+                  ),
+                ),
+              ],
             ),
-
-            const SizedBox(height: 8),
-
-            const Text(
-              'اكتشف الكتب وأضف كتبك بسهولة',
-              style: TextStyle(
-                fontSize: 15,
-                color: AppColors.secondaryText,
-              ),
-            ),
-
-            const SizedBox(height: 30),
-
-            // بطاقة إضافة كتاب
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(18),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-
-              child: Column(
-                children: [
-                  const Icon(
-                    Icons.menu_book_rounded,
-                    size: 55,
-                    color: AppColors.primary,
-                  ),
-
-                  const SizedBox(height: 15),
-
-                  const Text(
-                    'إضافة كتاب جديد',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.text,
-                    ),
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  const Text(
-                    'أضف كتاباً جديداً إلى مكتبة BookNest',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.secondaryText,
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => AddBookScreen(),
-                          ),
-                        );
-                      },
-                      icon: const Icon(Icons.add),
-                      label: const Text('إضافة كتاب'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: AppColors.card,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            BookGrid(
+              books: borrowed,
+              categories: _categories,
+              onReturn: () => setState(() {}),
             ),
           ],
         ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () => _open(const AddBookScreen()),
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.card,
+          icon: const Icon(Icons.add),
+          label: const Text('Add book'),
+        ),
       ),
     );
-
   }
 }

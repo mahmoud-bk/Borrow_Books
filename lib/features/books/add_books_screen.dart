@@ -65,7 +65,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.text,
         foregroundColor: AppColors.card,
-        title: const Text('إضافة كتاب'),
+        title: const Text('Add book'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -83,7 +83,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
 
             const Center(
               child: Text(
-                'إضافة كتاب جديد',
+                'Add a new book',
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -112,12 +112,12 @@ class _AddBookScreenState extends State<AddBookScreen> {
                 key:_formKey,
               child: Column(
                 children: [
-                  const Text('معلومات الكتاب'),
+                  const Text('Book information'),
                   const SizedBox(height: 20,),
                   TextFormField(
                     controller: _titleController,
                     decoration: InputDecoration(
-                     labelText: 'اسم الكتاب' ,
+                     labelText: 'Book title' ,
                       prefixIcon: const Icon(Icons.menu_book_outlined,
                         color: AppColors.primary,
                       ),
@@ -127,7 +127,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'يرجى إدخال اسم الكتاب';
+                        return 'Enter the book title';
                       }
                       return null;
                     },
@@ -137,7 +137,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
                   TextFormField(
                     controller: _authorController,
                     decoration: InputDecoration(
-                      labelText:'اسم المؤلف',
+                      labelText:'Author',
                       prefixIcon: const Icon(Icons.person_outline,
                         color: AppColors.primary,
                       ),
@@ -147,7 +147,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
 
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'يرجى إدخال اسم المؤلف';
+                        return 'Enter the author name';
                       }
                       return null;
                     },
@@ -157,7 +157,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
                   DropdownButtonFormField<int>(
                     value: _selectedCategoryId,
                     decoration: InputDecoration(
-                      labelText: 'تصنيف الكتاب',
+                      labelText: 'Book category',
                       prefixIcon: const Icon(
                         Icons.category_outlined,
                         color: AppColors.primary,
@@ -166,7 +166,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    hint: const Text('اختر التصنيف'),
+                    hint: const Text('Choose a category'),
                     items: _categories.map((category) {
                       return DropdownMenuItem<int>(
                         value: category['id'] as int,
@@ -177,7 +177,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
                     }).toList(),
                     validator: (value) {
                       if (value == null) {
-                        return 'يرجى اختيار تصنيف للكتاب';
+                        return 'Choose a category for the book';
                       }
                       return null;
                     },
@@ -199,15 +199,15 @@ class _AddBookScreenState extends State<AddBookScreen> {
                       final quantity = int.tryParse(value?.trim() ?? '');
 
                       if (quantity == null || quantity <= 0) {
-                        return 'أدخل كمية صحيحة أكبر من صفر';
+                        return 'Enter a whole number above zero';
                       }
 
                       return null;
                     },
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                      labelText: 'كمية الكتب',
-                      hintText: 'أدخل عدد النسخ',
+                      labelText: 'Quantity',
+                      hintText: 'Enter the number of copies',
                       prefixIcon: const Icon(
                         Icons.numbers,
                         color: AppColors.primary,
@@ -225,7 +225,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
                       final price = double.tryParse(value?.trim() ?? '');
 
                       if (price == null || price < 0) {
-                        return 'أدخل سعراً صحيحاً';
+                        return 'Enter a valid price';
                       }
 
                       return null;
@@ -234,8 +234,8 @@ class _AddBookScreenState extends State<AddBookScreen> {
                       decimal: true,
                     ),
                     decoration: InputDecoration(
-                      labelText: 'سعر الكتاب',
-                      hintText: 'أدخل سعر الكتاب',
+                      labelText: 'Price',
+                      hintText: 'Enter the book price',
                       prefixIcon: const Icon(
                         Icons.attach_money,
                         color: AppColors.primary,
@@ -253,8 +253,8 @@ class _AddBookScreenState extends State<AddBookScreen> {
 
                     maxLines: 4,
                     decoration: InputDecoration(
-                      labelText: 'وصف الكتاب',
-                      hintText: 'اكتب وصفاً مختصراً عن الكتاب',
+                      labelText: 'Description',
+                      hintText: 'Write a short description',
                       alignLabelWithHint: true,
                       prefixIcon: const Icon(
                         Icons.description_outlined,
@@ -291,7 +291,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
 
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('تمت إضافة الكتاب بنجاح'),
+                              content: Text('Book added successfully'),
                               backgroundColor: Colors.green,
                             ),
                           );
@@ -299,15 +299,15 @@ class _AddBookScreenState extends State<AddBookScreen> {
                         catch(e){
                           if (!mounted) return;
 
-                          String errorMessage = 'حدث خطأ أثناء إضافة الكتاب';
+                          String errorMessage = 'Could not add the book';
 
                           if (e is DioException) {
                             if (e.response?.statusCode == 403) {
-                              errorMessage = 'ليس لديك صلاحية لإضافة الكتب';
+                              errorMessage = 'You don’t have permission to add books';
                             } else if (e.response?.statusCode == 422) {
-                              errorMessage = 'البيانات المدخلة غير صحيحة';
+                              errorMessage = 'The entered data is invalid';
                             } else if (e.response == null) {
-                              errorMessage = 'تعذر الاتصال بالسيرفر';
+                              errorMessage = 'Could not connect to the server';
                             }
                           }
 
@@ -327,7 +327,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
                         ),
                       ),
                       child: const Text(
-                        'إضافة الكتاب',
+                        'Add book',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
