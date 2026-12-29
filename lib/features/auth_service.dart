@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
-import '../../core/api_client.dart';
-import 'auth/mock_users.dart';//تجريبي
+import '../core/api_client.dart';
+import 'auth/mock_users.dart';
+import 'borrowings/cart_service.dart';
+
 class AuthService {
   final ApiClient apiClient;
 
@@ -19,7 +21,8 @@ class AuthService {
       data: {
         'name': name.trim(),
         'phone': phone.trim(),
-        if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
+        if (email != null && email.trim().isNotEmpty)
+          'email': email.trim(),
         if (location != null && location.trim().isNotEmpty)
           'location': location.trim(),
         'password': password,
@@ -29,9 +32,11 @@ class AuthService {
 
     final data = Map<String, dynamic>.from(response.data as Map);
     final token = data['token']?.toString();
+
     if (token != null && token.isNotEmpty) {
       await apiClient.saveToken(token);
     }
+
     return data;
   }
 
@@ -49,9 +54,11 @@ class AuthService {
 
     final data = Map<String, dynamic>.from(response.data as Map);
     final token = data['token']?.toString();
+
     if (token != null && token.isNotEmpty) {
       await apiClient.saveToken(token);
     }
+
     return data;
   }
 
@@ -63,8 +70,8 @@ class AuthService {
     }
   }
 
+  // بيانات تجريبية
 
-//بيانات تجريبية
   Future<Map<String, dynamic>> registerMock({
     required String name,
     required String phone,
@@ -79,21 +86,22 @@ class AuthService {
       'password': password,
       'email': email,
       'location': location,
+      'role': 'user',
     };
 
     MockUsers.users.add(newUser);
-    print(MockUsers.users);
-    return newUser;
 
+    return newUser;
   }
+
   Future<Map<String, dynamic>> loginMock({
     required String login,
     required String password,
   }) async {
     final user = MockUsers.users.firstWhere(
-          (user) =>
-      (user['phone'] == login.trim() ||
-          user['email'] == login.trim()) &&
+      (user) =>
+          (user['phone'] == login.trim() ||
+              user['email'] == login.trim()) &&
           user['password'] == password,
       orElse: () => {},
     );
@@ -102,9 +110,13 @@ class AuthService {
       throw Exception('Incorrect phone number or password');
     }
 
+    MockUsers.currentUser = user;
+
     return user;
   }
+
   Future<void> logoutMock() async {
-    // لا نحتاج اتصالاً بالباك إند في الوضع التجريبي
+    MockUsers.currentUser = null;
+    CartService.clear();
   }
 }
